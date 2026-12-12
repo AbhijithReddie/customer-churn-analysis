@@ -1,0 +1,348 @@
+table Customers
+	lineageTag: d9b34768-62c9-532d-a08a-cd681504de9c
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 6da6550c-2990-575d-a871-fe01e6953fff
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 349d23b2-cfa6-56a8-abd1-1f1e4a083a1c
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Senior Citizen'
+		dataType: string
+		lineageTag: eaa478c6-f4ea-515f-9a5d-df87cde03e14
+		summarizeBy: none
+		sourceColumn: Senior Citizen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Partner
+		dataType: string
+		lineageTag: 48937557-5288-5c6b-9ece-0ac2e23febc9
+		summarizeBy: none
+		sourceColumn: Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dependents
+		dataType: string
+		lineageTag: 30dc3079-1dac-5392-b30d-31349de9f697
+		summarizeBy: none
+		sourceColumn: Dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tenure Months'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c4efb94-32ab-510a-8478-8bec7a76d060
+		summarizeBy: none
+		sourceColumn: Tenure Months
+
+		annotation SummarizationSetBy = User
+
+	column 'Phone Service'
+		dataType: string
+		lineageTag: 1931c168-3871-5c41-85c6-f79e887bb750
+		summarizeBy: none
+		sourceColumn: Phone Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Multiple Lines'
+		dataType: string
+		lineageTag: 3cb6b853-a0bd-5cac-85b8-1c48475993e1
+		summarizeBy: none
+		sourceColumn: Multiple Lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Internet Service'
+		dataType: string
+		lineageTag: f96231af-5e41-5ab9-b8be-fbe735dafeea
+		summarizeBy: none
+		sourceColumn: Internet Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Online Security'
+		dataType: string
+		lineageTag: 87a2c546-d750-5f3d-81da-5e6e513c951f
+		summarizeBy: none
+		sourceColumn: Online Security
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Online Backup'
+		dataType: string
+		lineageTag: 6bde8482-13d4-5cca-918c-97a869df0a70
+		summarizeBy: none
+		sourceColumn: Online Backup
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Device Protection'
+		dataType: string
+		lineageTag: f2e88f0b-5806-554b-a738-47d604e0068e
+		summarizeBy: none
+		sourceColumn: Device Protection
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tech Support'
+		dataType: string
+		lineageTag: f6d6472c-3f4a-5a3a-9961-2d842bc5dfba
+		summarizeBy: none
+		sourceColumn: Tech Support
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Streaming TV'
+		dataType: string
+		lineageTag: 20bbde03-c7d3-51cf-841e-1778419e48b3
+		summarizeBy: none
+		sourceColumn: Streaming TV
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Streaming Movies'
+		dataType: string
+		lineageTag: 3794dcb9-bec6-5ceb-956f-1acf565a63ec
+		summarizeBy: none
+		sourceColumn: Streaming Movies
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contract
+		dataType: string
+		lineageTag: 53e4141a-bf97-5a3d-95a4-6f36a1d4d3f3
+		summarizeBy: none
+		sourceColumn: Contract
+		sortByColumn: 'Contract Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Paperless Billing'
+		dataType: string
+		lineageTag: c56a5fbb-343b-5ba8-9679-3a23b62f686c
+		summarizeBy: none
+		sourceColumn: Paperless Billing
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: 2b2a8b9b-468c-55ba-b31a-82b96476e55b
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly Charges'
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: a867b8a1-aee6-56da-bc46-bd01bc34fb08
+		summarizeBy: sum
+		sourceColumn: Monthly Charges
+
+		annotation SummarizationSetBy = User
+
+	column 'Total Charges'
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: f5da68d7-3726-5a54-9c05-4fee7f45ebd6
+		summarizeBy: sum
+		sourceColumn: Total Charges
+
+		annotation SummarizationSetBy = User
+
+	column 'Churn Flag'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ca9954cd-95cb-5c24-b974-f60d15879593
+		summarizeBy: sum
+		sourceColumn: Churn Flag
+
+		annotation SummarizationSetBy = User
+
+	column 'Churn Status'
+		dataType: string
+		lineageTag: bfdd0abb-dcf5-59c6-b041-13c6dd5e46c4
+		summarizeBy: none
+		sourceColumn: Churn Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tenure Group'
+		dataType: string
+		lineageTag: a8f28c2c-456b-541c-bf6f-e88410b6fb32
+		summarizeBy: none
+		sourceColumn: Tenure Group
+		sortByColumn: 'Tenure Group Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tenure Group Order'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a72035d8-1005-5bf1-b761-c2163e0917d0
+		summarizeBy: none
+		sourceColumn: Tenure Group Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Charge Band'
+		dataType: string
+		lineageTag: be447ea9-dd54-5e74-b541-578c5c9c0ef7
+		summarizeBy: none
+		sourceColumn: Charge Band
+		sortByColumn: 'Charge Band Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Charge Band Order'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: cc7aaac4-fba5-5c5c-a52f-d65301ea508e
+		summarizeBy: none
+		sourceColumn: Charge Band Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Order'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 10cfe95e-9a6c-59fc-ac10-4912182d6020
+		summarizeBy: none
+		sourceColumn: Contract Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Type'
+		dataType: string
+		lineageTag: f68716de-62f3-539a-976b-2392cd7040bc
+		summarizeBy: none
+		sourceColumn: Payment Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Add-on Count'
+		dataType: int64
+		formatString: 0
+		lineageTag: 50479513-9d00-5ba3-88cd-5abe3206e0f1
+		summarizeBy: none
+		sourceColumn: Add-on Count
+
+		annotation SummarizationSetBy = User
+
+	column 'Add-ons'
+		dataType: string
+		lineageTag: b9115edb-9602-5d4b-a3cd-d01f6c5c6d35
+		summarizeBy: none
+		sourceColumn: Add-ons
+		sortByColumn: 'Add-ons Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Add-ons Order'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 12812366-8e52-5251-8e19-c3d57f196076
+		summarizeBy: none
+		sourceColumn: Add-ons Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: cd4e968c-ea30-511e-8390-f2cd79f4e418
+		summarizeBy: none
+		sourceColumn: Risk Score
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Tier'
+		dataType: string
+		lineageTag: ed818ada-a28a-53cc-9a2d-782c7d7f9171
+		summarizeBy: none
+		sourceColumn: Risk Tier
+		sortByColumn: 'Risk Tier Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Tier Order'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 9f1d3f2e-47b1-5d2d-8b57-3e91d3a626c9
+		summarizeBy: none
+		sourceColumn: Risk Tier Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Recommended Action'
+		dataType: string
+		lineageTag: 6703fa22-1873-56ec-a7f1-a88410f8352e
+		summarizeBy: none
+		sourceColumn: Recommended Action
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "WA_Fn-UseC_-Telco-Customer-Churn.csv"), [Delimiter = ",", Columns = 21, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // 11 brand-new customers (tenure 0) have a blank TotalCharges because they were never billed
+				    FixedBlankTotalCharges = Table.TransformColumns(PromotedHeaders, {{"TotalCharges", each if Text.Trim(_) = "" then "0" else _, type text}}),
+				    ChangedTypes = Table.TransformColumnTypes(FixedBlankTotalCharges, {{"customerID", type text}, {"gender", type text}, {"SeniorCitizen", Int64.Type}, {"Partner", type text}, {"Dependents", type text}, {"tenure", Int64.Type}, {"PhoneService", type text}, {"MultipleLines", type text}, {"InternetService", type text}, {"OnlineSecurity", type text}, {"OnlineBackup", type text}, {"DeviceProtection", type text}, {"TechSupport", type text}, {"StreamingTV", type text}, {"StreamingMovies", type text}, {"Contract", type text}, {"PaperlessBilling", type text}, {"PaymentMethod", type text}, {"MonthlyCharges", type number}, {"TotalCharges", type number}, {"Churn", type text}}, "en-US"),
+				    RecodedSeniorCitizen = Table.TransformColumns(ChangedTypes, {{"SeniorCitizen", each if _ = 1 then "Yes" else "No", type text}}),
+				    RenamedColumns = Table.RenameColumns(RecodedSeniorCitizen, {{"customerID", "Customer ID"}, {"gender", "Gender"}, {"SeniorCitizen", "Senior Citizen"}, {"tenure", "Tenure Months"}, {"PhoneService", "Phone Service"}, {"MultipleLines", "Multiple Lines"}, {"InternetService", "Internet Service"}, {"OnlineSecurity", "Online Security"}, {"OnlineBackup", "Online Backup"}, {"DeviceProtection", "Device Protection"}, {"TechSupport", "Tech Support"}, {"StreamingTV", "Streaming TV"}, {"StreamingMovies", "Streaming Movies"}, {"PaperlessBilling", "Paperless Billing"}, {"PaymentMethod", "Payment Method"}, {"MonthlyCharges", "Monthly Charges"}, {"TotalCharges", "Total Charges"}}),
+				    AddedChurnFlag = Table.AddColumn(RenamedColumns, "Churn Flag", each if [Churn] = "Yes" then 1 else 0, Int64.Type),
+				    AddedChurnStatus = Table.AddColumn(AddedChurnFlag, "Churn Status", each if [Churn] = "Yes" then "Churned" else "Retained", type text),
+				    AddedTenureGroup = Table.AddColumn(AddedChurnStatus, "Tenure Group", each if [Tenure Months] <= 12 then "0-12 Months" else if [Tenure Months] <= 24 then "13-24 Months" else if [Tenure Months] <= 48 then "25-48 Months" else "49-72 Months", type text),
+				    AddedTenureGroupOrder = Table.AddColumn(AddedTenureGroup, "Tenure Group Order", each if [Tenure Months] <= 12 then 1 else if [Tenure Months] <= 24 then 2 else if [Tenure Months] <= 48 then 3 else 4, Int64.Type),
+				    AddedChargeBand = Table.AddColumn(AddedTenureGroupOrder, "Charge Band", each if [Monthly Charges] < 35 then "Under $35" else if [Monthly Charges] < 70 then "$35-$70" else if [Monthly Charges] < 95 then "$70-$95" else "$95+", type text),
+				    AddedChargeBandOrder = Table.AddColumn(AddedChargeBand, "Charge Band Order", each if [Monthly Charges] < 35 then 1 else if [Monthly Charges] < 70 then 2 else if [Monthly Charges] < 95 then 3 else 4, Int64.Type),
+				    AddedContractOrder = Table.AddColumn(AddedChargeBandOrder, "Contract Order", each if [Contract] = "Month-to-month" then 1 else if [Contract] = "One year" then 2 else 3, Int64.Type),
+				    AddedPaymentType = Table.AddColumn(AddedContractOrder, "Payment Type", each if Text.Contains([Payment Method], "automatic") then "Auto-pay" else "Manual", type text),
+				    AddedAddOnCount = Table.AddColumn(AddedPaymentType, "Add-on Count", each List.Count(List.Select({[Online Security], [Online Backup], [Device Protection], [Tech Support]}, each _ = "Yes")), Int64.Type),
+				    AddedAddOnLabel = Table.AddColumn(AddedAddOnCount, "Add-ons", each if [Internet Service] = "No" then "No internet" else if [#"Add-on Count"] = 0 then "0 add-ons" else if [#"Add-on Count"] = 1 then "1 add-on" else Text.From([#"Add-on Count"]) & " add-ons", type text),
+				    AddedAddOnOrder = Table.AddColumn(AddedAddOnLabel, "Add-ons Order", each if [Internet Service] = "No" then 9 else [#"Add-on Count"], Int64.Type),
+				    // Simple rule-based score (0-7) built from the strongest churn signals found in the EDA
+				    AddedRiskScore = Table.AddColumn(AddedAddOnOrder, "Risk Score", each
+				        (if [Contract] = "Month-to-month" then 2 else 0)
+				        + (if [Internet Service] = "Fiber optic" then 1 else 0)
+				        + (if [Payment Method] = "Electronic check" then 1 else 0)
+				        + (if [Tenure Months] <= 12 then 1 else 0)
+				        + (if [Tech Support] = "No" then 1 else 0)
+				        + (if [Online Security] = "No" then 1 else 0), Int64.Type),
+				    AddedRiskTier = Table.AddColumn(AddedRiskScore, "Risk Tier", each if [Risk Score] >= 5 then "High" else if [Risk Score] >= 3 then "Medium" else "Low", type text),
+				    AddedRiskTierOrder = Table.AddColumn(AddedRiskTier, "Risk Tier Order", each if [Risk Score] >= 5 then 3 else if [Risk Score] >= 3 then 2 else 1, Int64.Type),
+				    AddedRecommendedAction = Table.AddColumn(AddedRiskTierOrder, "Recommended Action", each
+				        if [Contract] = "Month-to-month" and [Tenure Months] <= 12 then "Onboarding call + 1-year offer"
+				        else if [Payment Method] = "Electronic check" then "Auto-pay switch credit"
+				        else if [Tech Support] = "No" or [Online Security] = "No" then "Free security & support trial"
+				        else "Loyalty reward at renewal", type text),
+				    RemovedChurn = Table.RemoveColumns(AddedRecommendedAction, {"Churn"})
+				in
+				    RemovedChurn
+
+	annotation PBI_ResultType = Table
+

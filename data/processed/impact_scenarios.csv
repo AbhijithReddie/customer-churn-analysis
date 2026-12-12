@@ -1,0 +1,6 @@
+scenario,customers_kept,monthly_revenue_saved,annual_revenue_saved
+Top-loss segment churn -10%,78.9,6828.15,81937.8
+10% of M2M move to 1-year,121.83,8089.37,97072.43
+25% of e-check move to auto-pay,173.26,13211.93,158543.15
+No-tech-support churn -10%,144.6,11070.98,132851.76
+Overall churn -10%,186.9,13913.08,166957.02

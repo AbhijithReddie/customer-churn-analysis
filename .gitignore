@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Excel / Office temp files
+~$*
+
+# Power BI cache
+*.pbix.bak
+.pbi/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

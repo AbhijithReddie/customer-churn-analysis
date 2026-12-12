@@ -1,0 +1,23 @@
+table 'Churn Reduction'
+	lineageTag: affffbbf-1f0d-5ac9-8aa6-daec35ced8b2
+
+	column 'Churn Reduction'
+		dataType: double
+		formatString: 0%
+		lineageTag: 059ff570-0b3c-5930-839c-875bdc85aeaf
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Churn Reduction' = calculated
+		mode: import
+		source = { 0.10, 0.20, 0.30 }
+
+	annotation PBI_Id = 7dfd88b5d49b565c84da487d781bcb48
+

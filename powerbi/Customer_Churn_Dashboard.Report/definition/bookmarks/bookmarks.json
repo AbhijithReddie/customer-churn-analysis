@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "grp_about",
+      "displayName": "About panel",
+      "children": [
+        "bm_about_show_page_overview",
+        "bm_about_hide_page_overview",
+        "bm_about_show_page_profile",
+        "bm_about_hide_page_profile",
+        "bm_about_show_page_drivers",
+        "bm_about_hide_page_drivers",
+        "bm_about_show_page_revenue",
+        "bm_about_hide_page_revenue",
+        "bm_about_show_page_risk",
+        "bm_about_hide_page_risk",
+        "bm_about_show_page_actions",
+        "bm_about_hide_page_actions"
+      ]
+    },
+    {
+      "name": "grp_driver",
+      "displayName": "Driver picker",
+      "children": [
+        "bm_driver_contract",
+        "bm_driver_tenure",
+        "bm_driver_internet",
+        "bm_driver_payment",
+        "bm_driver_charge",
+        "bm_driver_support"
+      ]
+    },
+    {
+      "name": "grp_revenue",
+      "displayName": "Revenue lens toggle",
+      "children": [
+        "bm_rev_view_revenue",
+        "bm_rev_view_rate"
+      ]
+    }
+  ]
+}

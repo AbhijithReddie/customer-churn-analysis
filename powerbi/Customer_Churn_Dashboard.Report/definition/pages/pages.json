@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "page_overview",
+    "page_profile",
+    "page_drivers",
+    "page_revenue",
+    "page_risk",
+    "page_actions",
+    "tooltip_segment"
+  ],
+  "activePageName": "page_overview"
+}

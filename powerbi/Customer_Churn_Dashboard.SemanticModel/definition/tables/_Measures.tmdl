@@ -1,0 +1,378 @@
+table _Measures
+	lineageTag: a317ebe5-032e-5793-b5e9-9ec2b44e4306
+
+	/// All customers in the current filter context.
+	measure 'Total Customers' = COUNTROWS ( Customers )
+		formatString: #,0
+		displayFolder: 1 Customers
+		lineageTag: 9adb0d9b-05fc-59e6-a068-3f400cdc62f2
+
+	/// Customers who left in the last month.
+	measure 'Churned Customers' = CALCULATE ( COUNTROWS ( Customers ), KEEPFILTERS ( Customers[Churn Status] = "Churned" ) )
+		formatString: #,0
+		displayFolder: 1 Customers
+		lineageTag: ec67e7fe-8825-5c6b-91ab-727aa213d2d7
+
+	/// Customers who are still active.
+	measure 'Retained Customers' = CALCULATE ( COUNTROWS ( Customers ), KEEPFILTERS ( Customers[Churn Status] = "Retained" ) )
+		formatString: #,0
+		displayFolder: 1 Customers
+		lineageTag: 6030c06b-8ad8-51f1-acb0-fa3cd5c95117
+
+	/// Churned customers / total customers. The + 0 shows 0% (not blank) for groups with no churners; groups with no customers stay blank.
+	measure 'Churn Rate' = DIVIDE ( [Churned Customers] + 0, [Total Customers] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Rates
+		lineageTag: 44b31e39-36eb-5c7c-a268-61d007baec42
+
+	/// Retained customers / total customers.
+	measure 'Retention Rate' = DIVIDE ( [Retained Customers], [Total Customers] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Rates
+		lineageTag: 6e1d1417-46dc-5a44-a92e-b7d8e8e2c6ec
+
+	/// Churn rate of the whole customer base, ignoring all filters. Used as the benchmark line.
+	measure 'Overall Churn Rate' = CALCULATE ( [Churn Rate], REMOVEFILTERS ( Customers ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Rates
+		lineageTag: 2d7702e4-8fae-5fb1-9434-2714a1efacba
+
+	/// Gap between the current churn rate and the overall churn rate.
+	measure 'Churn Rate vs Overall' = [Churn Rate] - [Overall Churn Rate]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Rates
+		lineageTag: f64807d1-b34a-59a0-8846-49567bf9991f
+
+	/// Bar colour by severity: red 40%+, amber 25-40%, indigo below 25%.
+	measure 'Churn Rate Color' =
+			VAR Rate = [Churn Rate]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Rate ), BLANK (),
+			        Rate >= 0.40, "#E5484D",
+			        Rate >= 0.25, "#F59E0B",
+			        "#4F46E5"
+			    )
+		displayFolder: 2 Rates
+		lineageTag: b02502b4-839b-5a80-82fb-789c3f688f63
+
+	/// Heatmap cell colour for churn rate.
+	measure 'Churn Heat Color' =
+			VAR Rate = [Churn Rate]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Rate ), BLANK (),
+			        Rate >= 0.50, "#E5484D",
+			        Rate >= 0.35, "#F0898C",
+			        Rate >= 0.20, "#F8C4C6",
+			        Rate >= 0.10, "#FCE7E8",
+			        "#F8FAFC"
+			    )
+		displayFolder: 2 Rates
+		lineageTag: c0459851-cb57-50e7-a8fa-10e50c16ff71
+
+	/// Bar colour by risk tier.
+	measure 'Risk Tier Color' = SWITCH ( SELECTEDVALUE ( Customers[Risk Tier] ), "High", "#E5484D", "Medium", "#F59E0B", "Low", "#4F46E5" )
+		displayFolder: 2 Rates
+		lineageTag: 9cd7c922-887d-5560-82f1-a2007aaa177c
+
+	/// Keeps heatmap text readable on dark cells.
+	measure 'Churn Heat Font Color' = IF ( [Churn Rate] >= 0.50, "#FFFFFF", "#0F172A" )
+		displayFolder: 2 Rates
+		lineageTag: 4381520f-8ed3-5ea7-82ca-752d12a0411a
+
+	/// Total monthly charges billed.
+	measure 'Monthly Revenue' = SUM ( Customers[Monthly Charges] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 3 Revenue
+		lineageTag: 07416599-d741-5ae8-9489-8b73be57c51b
+
+	/// Monthly charges of customers who churned.
+	measure 'Monthly Revenue Lost' = CALCULATE ( [Monthly Revenue], KEEPFILTERS ( Customers[Churn Status] = "Churned" ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 3 Revenue
+		lineageTag: 36b66e4a-9abf-57a2-b768-7f3f57fa0c10
+
+	/// Monthly charges of active customers.
+	measure 'Monthly Revenue Retained' = CALCULATE ( [Monthly Revenue], KEEPFILTERS ( Customers[Churn Status] = "Retained" ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 3 Revenue
+		lineageTag: 81063376-0e09-508b-b017-6ff158687dfb
+
+	/// Monthly revenue lost x 12.
+	measure 'Annual Revenue Lost' = [Monthly Revenue Lost] * 12
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 3 Revenue
+		lineageTag: 2b546524-dfa5-5da9-99c8-1918325ded49
+
+	/// Share of monthly revenue that left with churned customers.
+	measure 'Revenue Lost %' = DIVIDE ( [Monthly Revenue Lost], [Monthly Revenue] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Revenue
+		lineageTag: db06696d-2f27-5ed6-883c-a0dfbb9ea845
+
+	/// Average monthly revenue per customer.
+	measure ARPU = DIVIDE ( [Monthly Revenue], [Total Customers] )
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 3 Revenue
+		lineageTag: 60a89952-e41f-5c01-b72e-2b0abc4c9252
+
+	/// Average monthly charge of churned customers.
+	measure 'Avg Charge Churned' = DIVIDE ( [Monthly Revenue Lost], [Churned Customers] )
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 3 Revenue
+		lineageTag: 4a0cbdb6-f2db-56a6-a3ba-f1eabb0418e6
+
+	/// Average monthly charge of retained customers.
+	measure 'Avg Charge Retained' = DIVIDE ( [Monthly Revenue Retained], [Retained Customers] )
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		displayFolder: 3 Revenue
+		lineageTag: 7999a3a6-00dd-50c7-b135-598250356f2d
+
+	/// Average months as a customer.
+	measure 'Avg Tenure' = AVERAGE ( Customers[Tenure Months] )
+		formatString: 0.0
+		displayFolder: 4 Profile
+		lineageTag: 70ef4621-e442-5b9e-8224-4e1eb2e0989c
+
+	/// Average tenure of churned customers.
+	measure 'Avg Tenure Churned' = CALCULATE ( [Avg Tenure], KEEPFILTERS ( Customers[Churn Status] = "Churned" ) )
+		formatString: 0.0
+		displayFolder: 4 Profile
+		lineageTag: 90650d32-d10b-52e6-8832-b6d93fca62a9
+
+	/// Average tenure of retained customers.
+	measure 'Avg Tenure Retained' = CALCULATE ( [Avg Tenure], KEEPFILTERS ( Customers[Churn Status] = "Retained" ) )
+		formatString: 0.0
+		displayFolder: 4 Profile
+		lineageTag: 67329f37-6626-5701-85a2-6e8b4195ff79
+
+	/// Average number of protection/support add-ons (internet customers only).
+	measure 'Avg Add-ons' = CALCULATE ( AVERAGE ( Customers[Add-on Count] ), KEEPFILTERS ( Customers[Internet Service] <> "No" ) )
+		formatString: 0.0
+		displayFolder: 4 Profile
+		lineageTag: b21be80f-f757-5bc2-ade0-7d87fb43959c
+
+	/// Share of customers on month-to-month contracts.
+	measure 'Month-to-Month Share' = DIVIDE ( CALCULATE ( [Total Customers], KEEPFILTERS ( Customers[Contract] = "Month-to-month" ) ), [Total Customers] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Profile
+		lineageTag: 387487ff-3e20-5df0-9f70-cf563a05f221
+
+	/// Customers with a risk score of 5 or more.
+	measure 'High Risk Customers' = CALCULATE ( [Total Customers], KEEPFILTERS ( Customers[Risk Tier] = "High" ) )
+		formatString: #,0
+		displayFolder: 5 Risk
+		lineageTag: 7af0cf47-9de5-526a-a910-42699f7dac06
+
+	/// Share of customers in the high risk tier.
+	measure 'High Risk Share' = DIVIDE ( [High Risk Customers], [Total Customers] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Risk
+		lineageTag: 476c90f3-4bc1-5f90-82cf-0e6dfde626f0
+
+	/// Historical churn rate of the high risk tier.
+	measure 'High Risk Churn Rate' = CALCULATE ( [Churn Rate], Customers[Risk Tier] = "High", REMOVEFILTERS ( Customers[Churn Status] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Risk
+		lineageTag: 0982ea7e-f8ca-5367-96b2-252f9b3ceee5
+
+	/// Historical churn rate of the low risk tier.
+	measure 'Low Risk Churn Rate' = CALCULATE ( [Churn Rate], Customers[Risk Tier] = "Low", REMOVEFILTERS ( Customers[Churn Status] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Risk
+		lineageTag: 2df1aef6-b81d-5ad2-900a-e03a663b25b2
+
+	/// Active customers in the high risk tier: the retention target list.
+	measure 'At-Risk Customers' = CALCULATE ( [Total Customers], KEEPFILTERS ( Customers[Risk Tier] = "High" ), KEEPFILTERS ( Customers[Churn Status] = "Retained" ) )
+		formatString: #,0
+		displayFolder: 5 Risk
+		lineageTag: 21adbbcd-2186-5f64-bb74-6a3d493c14b3
+
+	/// Monthly revenue from active high risk customers.
+	measure 'Revenue at Risk' = CALCULATE ( [Monthly Revenue], KEEPFILTERS ( Customers[Risk Tier] = "High" ), KEEPFILTERS ( Customers[Churn Status] = "Retained" ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Risk
+		lineageTag: 9d75a815-2d88-58c6-82ed-147c1d3c59df
+
+	/// At-risk customers x historical high risk churn rate.
+	measure 'Expected Churners' = [At-Risk Customers] * [High Risk Churn Rate]
+		formatString: #,0
+		displayFolder: 5 Risk
+		lineageTag: aa7e8f51-d21e-5114-ad6e-c732d1d1d93b
+
+	/// Monthly revenue expected to leave if nothing is done.
+	measure 'Expected Revenue Loss' = [Revenue at Risk] * [High Risk Churn Rate]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 5 Risk
+		lineageTag: fec38104-a91b-5a16-a6bf-3614e53aad45
+
+	/// Selected churn reduction target from the 10/20/30% slicer (20% if nothing is selected).
+	measure 'Churn Reduction Value' = SELECTEDVALUE ( 'Churn Reduction'[Churn Reduction], 0.2 )
+		formatString: 0%
+		displayFolder: 6 Scenario
+		lineageTag: 15beabd8-73d9-5a99-8bf1-aa404e8a2e1f
+
+	/// Customers kept if the campaign hits the selected target.
+	measure 'Customers Saved' = [Expected Churners] * [Churn Reduction Value]
+		formatString: #,0
+		displayFolder: 6 Scenario
+		lineageTag: e7a9bcef-b137-5e7c-bbc8-ac2c09af9735
+
+	/// Monthly revenue kept if the campaign hits the selected target.
+	measure 'Monthly Revenue Saved' = [Expected Revenue Loss] * [Churn Reduction Value]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6 Scenario
+		lineageTag: d677d834-2dae-52ce-b01f-86cf80fe248e
+
+	/// Monthly revenue saved x 12.
+	measure 'Annual Revenue Saved' = [Monthly Revenue Saved] * 12
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: 6 Scenario
+		lineageTag: 1fee0b9d-a8d3-5e6a-8727-39d7ee98b051
+
+	/// Header text showing how many customers are in view and which slicers are active.
+	measure 'Filter Summary' =
+			VAR Applied =
+			    IF ( ISFILTERED ( Customers[Contract] ), "Contract, " )
+			        & IF ( ISFILTERED ( Customers[Internet Service] ), "Internet, " )
+			        & IF ( ISFILTERED ( Customers[Payment Method] ), "Payment, " )
+			        & IF ( ISFILTERED ( Customers[Tenure Group] ), "Tenure, " )
+			        & IF ( ISFILTERED ( Customers[Senior Citizen] ), "Senior, " )
+			VAR CustomerText = FORMAT ( [Total Customers], "#,0" ) & " customers"
+			RETURN
+			    IF (
+			        Applied = "",
+			        CustomerText & "  |  No filters applied",
+			        CustomerText & "  |  Filtered by " & LEFT ( Applied, LEN ( Applied ) - 2 )
+			    )
+		displayFolder: 7 Labels
+		lineageTag: eb981108-73d2-50d7-9933-20027b4aa279
+
+	measure 'Retention Subtitle' = FORMAT ( [Retention Rate], "0.0%" ) & " of all customers stayed"
+		displayFolder: 7 Labels
+		lineageTag: 6769b76f-bc11-521a-a6c5-f5fa4b546421
+
+	measure 'Customers Subtitle' = FORMAT ( [Retained Customers], "#,0" ) & " still active"
+		displayFolder: 7 Labels
+		lineageTag: 97700c02-9ab2-5af9-97fd-49fbe957a1e1
+
+	measure 'Churned Subtitle' = FORMAT ( [Churn Rate], "0.0%" ) & " of customers left"
+		displayFolder: 7 Labels
+		lineageTag: 0673b90d-52a4-53d1-a779-b2c7e9b1747b
+
+	measure 'Churn Rate Subtitle' =
+			VAR Gap = [Churn Rate vs Overall]
+			RETURN
+			    IF (
+			        ABS ( Gap ) < 0.0005,
+			        "Company-wide baseline",
+			        FORMAT ( Gap * 100, "+0.0;-0.0" ) & " pts vs " & FORMAT ( [Overall Churn Rate], "0.0%" ) & " overall"
+			    )
+		displayFolder: 7 Labels
+		lineageTag: b39697ad-4d1a-58cd-8b11-74bb28a48305
+
+	measure 'Revenue Lost Subtitle' = FORMAT ( [Revenue Lost %], "0.0%" ) & " of monthly revenue"
+		displayFolder: 7 Labels
+		lineageTag: d0c041b9-ab94-59ee-a860-01a9933af320
+
+	measure 'Annual Lost Subtitle' = "Run-rate of " & FORMAT ( [Monthly Revenue Lost], "$#,0" ) & " a month"
+		displayFolder: 7 Labels
+		lineageTag: 2a9b8305-e17d-58b9-b3fc-1971f60ba59f
+
+	measure 'Tenure Subtitle' = "Churned " & FORMAT ( [Avg Tenure Churned], "0" ) & " vs retained " & FORMAT ( [Avg Tenure Retained], "0" )
+		displayFolder: 7 Labels
+		lineageTag: 0b4e53a6-0d25-5563-869d-bb05089e540a
+
+	measure 'Charge Subtitle' = "Churned " & FORMAT ( [Avg Charge Churned], "$0" ) & " vs retained " & FORMAT ( [Avg Charge Retained], "$0" )
+		displayFolder: 7 Labels
+		lineageTag: 76063073-17b5-5acc-837e-2106e5b6ed91
+
+	measure 'ARPU Subtitle' = "Across " & FORMAT ( [Total Customers], "#,0" ) & " customers"
+		displayFolder: 7 Labels
+		lineageTag: a11efc45-494e-59a9-ac9a-4059297f27e7
+
+	measure 'Add-ons Subtitle' = "Out of 4: security, backup, protection, support"
+		displayFolder: 7 Labels
+		lineageTag: bf8937a7-c2b5-511b-bbe7-3fb4178b2635
+
+	measure 'M2M Subtitle' = FORMAT ( DIVIDE ( CALCULATE ( [Churned Customers], KEEPFILTERS ( Customers[Contract] = "Month-to-month" ) ), [Churned Customers] ), "0%" ) & " of all churners"
+		displayFolder: 7 Labels
+		lineageTag: fcce3eb7-207a-59aa-b7d8-b3993691ffbc
+
+	measure 'High Risk Subtitle' = FORMAT ( [High Risk Share], "0%" ) & " of customers score 5+"
+		displayFolder: 7 Labels
+		lineageTag: 60a966e4-cf21-5e6f-8e03-dc4296bfe473
+
+	measure 'High Risk Rate Subtitle' = "vs " & FORMAT ( [Low Risk Churn Rate], "0.0%" ) & " in the low tier"
+		displayFolder: 7 Labels
+		lineageTag: bbf3b847-c62d-5991-badb-c8aa9b096688
+
+	measure 'At-Risk Subtitle' = "Active customers in the high tier"
+		displayFolder: 7 Labels
+		lineageTag: 78384b9e-2e6d-5a56-af3a-2e71a0c3b3b7
+
+	measure 'Revenue at Risk Subtitle' = FORMAT ( [Revenue at Risk] * 12, "$#,0" ) & " a year"
+		displayFolder: 7 Labels
+		lineageTag: cdbfe3b5-80db-5cc2-bc31-a1a48c52e2f7
+
+	measure 'Expected Churners Subtitle' = "At the past high-tier rate (" & FORMAT ( [High Risk Churn Rate], "0%" ) & ")"
+		displayFolder: 7 Labels
+		lineageTag: 63061a25-da73-5c0d-9e20-857ebc8ec199
+
+	measure 'Revenue Saved Subtitle' = FORMAT ( [Customers Saved], "#,0" ) & " customers kept at a " & FORMAT ( [Churn Reduction Value], "0%" ) & " reduction"
+		displayFolder: 7 Labels
+		lineageTag: 327c999d-9bcf-55fc-a157-903aa4bb564a
+
+	/// Contract + internet + payment combination losing the most monthly revenue.
+	measure 'Top Loss Segment' =
+			VAR TopSegment =
+			    TOPN (
+			        1,
+			        SUMMARIZE ( Customers, Customers[Contract], Customers[Internet Service], Customers[Payment Method] ),
+			        [Monthly Revenue Lost], DESC
+			    )
+			RETURN
+			    CONCATENATEX (
+			        TopSegment,
+			        SUBSTITUTE ( Customers[Contract], "Month-to-month", "M2M" ) & " + "
+			            & SUBSTITUTE ( Customers[Internet Service], "Fiber optic", "Fiber" ) & " + "
+			            & SUBSTITUTE ( SUBSTITUTE ( Customers[Payment Method], "Electronic check", "E-check" ), " (automatic)", "" )
+			    )
+		displayFolder: 7 Labels
+		lineageTag: 78cbee61-579f-54a5-bb4f-de0345f05cc1
+
+	measure 'Top Loss Segment Subtitle' =
+			VAR TopSegment =
+			    TOPN (
+			        1,
+			        SUMMARIZE ( Customers, Customers[Contract], Customers[Internet Service], Customers[Payment Method] ),
+			        [Monthly Revenue Lost], DESC
+			    )
+			VAR SegmentLoss = SUMX ( TopSegment, [Monthly Revenue Lost] )
+			RETURN
+			    FORMAT ( SegmentLoss, "$#,0" ) & " lost a month (" & FORMAT ( DIVIDE ( SegmentLoss, [Monthly Revenue Lost] ), "0%" ) & " of all lost revenue)"
+		displayFolder: 7 Labels
+		lineageTag: f6060ef1-86b8-5b97-948b-3cb28e875ecc
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: fab20e99-7202-5c70-ab5f-e9371d7321b3
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

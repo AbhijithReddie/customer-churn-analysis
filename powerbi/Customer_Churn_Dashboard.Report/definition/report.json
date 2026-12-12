@@ -1,0 +1,290 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "ChurnInsightLight.json",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "ChurnInsightLight.json",
+          "path": "ChurnInsightLight.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "about_banner.png",
+          "path": "about_banner.png",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_addons.png",
+          "path": "kpi_addons.png",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_alert.png",
+          "path": "kpi_alert.png",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_check.png",
+          "path": "kpi_check.png",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_clock.png",
+          "path": "kpi_clock.png",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_dollar.png",
+          "path": "kpi_dollar.png",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_percent.png",
+          "path": "kpi_percent.png",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_target.png",
+          "path": "kpi_target.png",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_trend.png",
+          "path": "kpi_trend.png",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_users.png",
+          "path": "kpi_users.png",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_userx.png",
+          "path": "kpi_userx.png",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_wallet.png",
+          "path": "kpi_wallet.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo.png",
+          "path": "logo.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_charge_off.png",
+          "path": "pill_charge_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_charge_on.png",
+          "path": "pill_charge_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_close.png",
+          "path": "pill_close.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_contract_off.png",
+          "path": "pill_contract_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_contract_on.png",
+          "path": "pill_contract_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_internet_off.png",
+          "path": "pill_internet_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_internet_on.png",
+          "path": "pill_internet_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_payment_off.png",
+          "path": "pill_payment_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_payment_on.png",
+          "path": "pill_payment_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_rate_off.png",
+          "path": "pill_rate_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_rate_on.png",
+          "path": "pill_rate_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_rev_off.png",
+          "path": "pill_rev_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_rev_on.png",
+          "path": "pill_rev_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_support_off.png",
+          "path": "pill_support_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_support_on.png",
+          "path": "pill_support_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_tenure_off.png",
+          "path": "pill_tenure_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "pill_tenure_on.png",
+          "path": "pill_tenure_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_about.png",
+          "path": "row_about.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_actions_off.png",
+          "path": "row_actions_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_actions_on.png",
+          "path": "row_actions_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_drivers_off.png",
+          "path": "row_drivers_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_drivers_on.png",
+          "path": "row_drivers_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_overview_off.png",
+          "path": "row_overview_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_overview_on.png",
+          "path": "row_overview_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_profile_off.png",
+          "path": "row_profile_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_profile_on.png",
+          "path": "row_profile_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_reset.png",
+          "path": "row_reset.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_revenue_off.png",
+          "path": "row_revenue_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_revenue_on.png",
+          "path": "row_revenue_on.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_risk_off.png",
+          "path": "row_risk_off.png",
+          "type": "Image"
+        },
+        {
+          "name": "row_risk_on.png",
+          "path": "row_risk_on.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}
